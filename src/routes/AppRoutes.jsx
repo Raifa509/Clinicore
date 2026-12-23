@@ -1,0 +1,41 @@
+import React from 'react'
+import { Route, Routes } from 'react-router'
+import AdminDashboard from '../pages/admin/AdminDashboard'
+import StaffsDashboard from '../pages/staffs/StaffsDashboard'
+import DoctorsDashboard from '../pages/doctor/DoctorDashboard'
+import Login from '../pages/Login'
+import PageNotFound from '../pages/PageNotFound'
+import AdminLayout from '../layout/AdminLayout'
+import AdminUsers from '../pages/admin/AdminUsers'
+import AdminDoctors from '../pages/admin/AdminDoctors'
+import StaffsLayout from '../layout/StaffsLayout'
+import DoctorLayout from '../layout/DoctorLayout'
+
+export default function AppRoutes() {
+    return (
+        <>
+            <Routes>
+                <Route path="/" element={<Login />} />
+
+                {/* admin paths */}
+                <Route path="/admin" element={<AdminLayout />}>
+                    <Route path="dashboard" element={<AdminDashboard />} />
+                    <Route path="users" element={<AdminUsers />} />
+                    <Route path="doctors" element={<AdminDoctors />} />
+                </Route>
+
+                {/* receiption */}
+                <Route path='/receiption' element={<StaffsLayout />}>
+                    <Route path="dashboard" element={<StaffsDashboard />} />
+                </Route>
+
+                {/* doctor */}
+                <Route path='/doctors' element={<DoctorLayout />}>
+                    <Route path="dashboard" element={<DoctorsDashboard />} />
+                </Route>
+
+                <Route path="*" element={<PageNotFound />} />
+            </Routes>
+        </>
+    )
+}
