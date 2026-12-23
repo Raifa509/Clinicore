@@ -1,12 +1,12 @@
 
 export default function TableLayout({ columns, data }) {
     return (
-        <div className="w-full overflow-x-auto bg-white rounded-xl border mt-5 border-gray-100">
+        <div className="w-full overflow-x-auto bg-white rounded-xl border mt-6 border-gray-100">
             <table className="w-full text-sm text-center">
                 <thead className="bg-gray-50  text-gray-500">
                     <tr>
                         {columns.map((column) => (
-                            <th key={column.key} className="px-10 py-2.5 font-semibold text-primary whitespace-nowrap">
+                            <th key={column.key} className="px-5 py-2.5 font-semibold text-primary whitespace-nowrap">
                                 {column.label}
                             </th>
                         ))}

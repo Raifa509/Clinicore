@@ -53,7 +53,7 @@ export default function AdminSidebar() {
   ]
 
   return (
-    <div className="w-59 rounded-2xl flex flex-col h-[98vh] bg-brand text-white p-6 ">
+    <div className="w-59  shrink-0 rounded-2xl flex flex-col h-[98vh] bg-brand text-white p-6 ">
       <div className="flex items-center gap-1 ms-1.5">
         <img src="/logo.png" alt="Logo" className="w-8 h-8 " />
         <h1 className="text-2xl font-semibold tracking-tighter">CliniCore</h1>

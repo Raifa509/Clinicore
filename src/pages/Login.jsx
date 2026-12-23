@@ -1,105 +1,132 @@
+
 import React, { useState } from 'react'
-import { Activity, User, Lock, EyeOff, Eye } from 'lucide-react'
+import { User, Lock, EyeOff, Eye } from 'lucide-react'
 
 export default function Login() {
-  const [showPassword, setShowPassword] = useState(false);
+  const [showPassword, setShowPassword] = useState(false)
+
   return (
-    <>
-      <div className="grid grid-cols-3 min-h-screen">
-        {/* left */}
-        <div className="col-span-2 text-white" style={{ background: "linear-gradient(to right,#0b3d44, #0e7c86 60%, #19b3bf)" }}>
-          <div className="flex flex-col  h-full gap-4 px-20 *:pt-30">
-            <div className="flex items-center gap-2 text-2xl font-semibold">
-              <div>
-                 <img src="/logo.png" alt="Logo" className="w-8 h-8 " />
-              </div>CliniCore</div>
-            <div className="flex flex-col gap-2">
-              <h1 className="text-5xl max-w-xl">One calm place to run your clinic.</h1>
-              <p className="text-sm mt-4 max-w-xl">Simplify patient management with intelligent scheduling, comprehensive medical histories, and seamless consultation payments—all in one workspace.</p>
-            </div>
-          </div>
+    <div className="grid grid-cols-3 min-h-screen bg-white">
+
+      {/* Left branding panel */}
+      <div
+        className="col-span-2 text-white p-16 flex flex-col justify-between"
+        style={{
+          background: 'linear-gradient(to right, #0b3d44, #0e7c86 60%, #19b3bf)'
+        }}
+      >
+        {/* Logo */}
+        <div className="flex items-center gap-3 text-2xl font-semibold">
+          <img
+            src="/logo.png"
+            alt="Logo"
+            className="w-10 h-10"
+          />
+          CliniCore
         </div>
-        {/* right */}
 
-        <div className="col-span-1  flex items-center justify-center p-6">
-          <div className="w-full max-w-md rounded-2xl text-brand p-8">
+        {/* Branding content */}
+        <div className="max-w-2xl">
+          <div className="w-12 h-1 rounded-full bg-white/60 mb-6" />
 
-            <div className="mb-8 text-center">
-              <h2 className="text-3xl font-bold">
-                Welcome back
-              </h2>
-              <p className="mt-2 text-sm text-primary/70">
-                Sign in to access your workspace.
-              </p>
+          <h1 className="text-5xl font-semibold leading-tight">
+            One calm place to run your clinic.
+          </h1>
+
+          <p className="text-base mt-5 max-w-xl leading-7 text-white/80">
+            Simplify patient management with intelligent scheduling,
+            comprehensive medical histories, and seamless consultation
+            payments — all in one workspace.
+          </p>
+        </div>
+
+        <p className="text-sm text-white/60">
+          © 2026 CliniCore. All rights reserved.
+        </p>
+      </div>
+
+      {/* Right login panel */}
+      <div className="col-span-1 flex items-center justify-center p-10">
+
+        <div className="w-full max-w-md text-brand">
+
+          {/* Heading */}
+          <div className="mb-10">
+            <h2 className="text-3xl font-semibold text-primary">
+              Welcome back
+            </h2>
+
+            <p className="mt-2 text-sm text-gray-500">
+              Sign in to access your workspace.
+            </p>
+          </div>
+
+          <form className="space-y-6">
+
+            {/* Username */}
+            <div>
+              <label className="block mb-2 text-sm font-medium text-gray-600">
+                Username
+              </label>
+
+              <div className="flex items-center gap-3 px-4 border border-primary/10 rounded-lg bg-gray-100 focus-within:border-primary transition">
+                <User size={18} className="text-gray-400" />
+
+                <input
+                  type="text"
+                  placeholder="Enter your username"
+                  className="w-full py-3.5 bg-transparent text-gray-800 outline-none placeholder:text-gray-400"
+                />
+              </div>
             </div>
 
-            <form className="space-y-5">
+            {/* Password */}
+            <div>
+              <label className="block mb-2 text-sm font-medium text-gray-600">
+                Password
+              </label>
 
-              {/* Username */}
-              <div>
-                <label className="mb-2 block text-sm font-medium text-gray-500">
-                  Username
-                </label>
-                <div className="flex items-center rounded-xl border border-white/10 bg-[#102f35] px-4 focus-within:border-[#19b3bf]">
-                  <User size={18} className="text-gray-400" />
-                  <input
-                    type="text"
-                    placeholder="Enter your username"
-                    className="w-full p-3.5 text-white bg-transparent outline-none
-  placeholder:text-gray-500
-  autofill:[-webkit-text-fill-color:white]
-  autofill:[-webkit-box-shadow:0_0_0px_1000px_#102f35_inset]
-  autofill:[transition:background-color_9999s_ease-in-out_0s]"
-                  />
-                </div>
+              <div className="flex items-center gap-3 px-4 border border-primary/10 rounded-lg bg-gray-100 focus-within:border-primary transition">
+                <Lock size={18} className="text-gray-400" />
+
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="Enter your password"
+                  className="w-full py-3.5 bg-transparent text-gray-800 outline-none placeholder:text-gray-400"
+                />
+
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="text-gray-400 hover:text-primary transition cursor-pointer"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword
+                    ? <EyeOff size={19} />
+                    : <Eye size={19} />
+                  }
+                </button>
               </div>
+            </div>
 
-              {/* Password */}
-              <div>
-                <label className="mb-2 block text-sm font-medium text-gray-500">
-                  Password
-                </label>
-                <div className="flex items-center rounded-xl border border-white/10 bg-[#1a363c] px-4 focus-within:border-[#19b3bf]">
-                  <Lock size={18} className="text-gray-400" />
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    placeholder="Enter your password"
-                    className="w-full p-3.5 text-white bg-transparent outline-none
-  placeholder:text-gray-500
-  autofill:[-webkit-text-fill-color:white]
-  autofill:[-webkit-box-shadow:0_0_0px_1000px_#102f35_inset]
-  autofill:[transition:background-color_9999s_ease-in-out_0s]"
-                  />
+            {/* Sign In */}
+            <button
+              type="submit"
+              className="w-full mt-4 bg-brand text-white py-3.5 rounded-lg font-semibold hover:brightness-110 transition cursor-pointer shadow-sm"
+            >
+              Sign In
+            </button>
 
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="text-gray-400 transition hover:text-[#19b3bf] cursor-pointer "
-                    aria-label={showPassword ? "Hide password" : "Show password"}
-                  >
-                    {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
-                  </button>
-                </div>
-              </div>
+          </form>
 
-              {/* Login button */}
-              <button
-                type="submit"
+          {/* Footer */}
+          <p className="mt-8 text-center text-xs text-gray-400">
+            Secure access to your healthcare workspace.
+          </p>
 
-                className="w-full mt-6 rounded-xl bg-brand cursor-pointer py-3.5 font-semibold text-white shadow-lg transition hover:brightness-110"
-              >
-                Sign In
-              </button>
-
-            </form>
-
-            <p className="mt-5 text-center text-xs text-gray-500">
-              Secure access to your healthcare workspace.
-            </p>
-
-          </div>
         </div>
       </div>
-    </>
+
+    </div>
   )
 }
