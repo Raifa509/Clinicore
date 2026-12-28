@@ -1,10 +1,45 @@
 
 import React, { useState } from 'react'
 import { User, Lock, EyeOff, Eye } from 'lucide-react'
+import { useAuth } from '../context/AuthContext'
+import { useNavigate } from 'react-router'
 
 export default function Login() {
   const [showPassword, setShowPassword] = useState(false)
+  const [username, setUsername] = useState("")
+  const [password, setPassword] = useState("")
+  const [error, setError] = useState("")
+  const [loading, setLoading] = useState(false)
 
+  const { login } = useAuth()
+  const navigate = useNavigate()
+  const handleLogin = async (e) => {
+    e.preventDefault()
+    setError("")
+    setLoading(true)
+    try {
+      const user = await login(username, password)
+      console.log(user)
+      const role = user?.role;
+      if (role === "Admin") {
+        navigate("/admin/dashboard")
+      }
+      else if (role === "Doctor") {
+        navigate("/doctor/dashboard")
+      }
+      else if (role === "Receptionist") {
+        navigate("/receiption/dashboard")
+      } else {
+        setError("You don't have an assigned role")
+      }
+
+    } catch (e) {
+
+      setError(e.response?.data)
+    } finally {
+      setLoading(false)
+    }
+  }
   return (
     <div className="grid grid-cols-3 min-h-screen bg-white">
 
@@ -61,7 +96,7 @@ export default function Login() {
             </p>
           </div>
 
-          <form className="space-y-6">
+          <form className="space-y-6" onSubmit={handleLogin}>
 
             {/* Username */}
             <div>
@@ -74,6 +109,9 @@ export default function Login() {
 
                 <input
                   type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  required
                   placeholder="Enter your username"
                   className="w-full py-3.5 bg-transparent text-gray-800 outline-none placeholder:text-gray-400"
                 />
@@ -92,6 +130,9 @@ export default function Login() {
                 <input
                   type={showPassword ? 'text' : 'password'}
                   placeholder="Enter your password"
+                  value={password}
+                  required
+                  onChange={(e) => setPassword(e.target.value)}
                   className="w-full py-3.5 bg-transparent text-gray-800 outline-none placeholder:text-gray-400"
                 />
 
@@ -108,13 +149,18 @@ export default function Login() {
                 </button>
               </div>
             </div>
-
+            {
+              error && (
+                <p className='text-center text-red-600 text-sm'>{error}</p>
+              )
+            }
             {/* Sign In */}
             <button
               type="submit"
+              disabled={loading}
               className="w-full mt-4 bg-brand text-white py-3.5 rounded-lg font-semibold hover:brightness-110 transition cursor-pointer shadow-sm"
             >
-              Sign In
+              {loading ? "Signing in..." : "Sign In"}
             </button>
 
           </form>

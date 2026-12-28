@@ -10,6 +10,8 @@ import AdminUsers from '../pages/admin/AdminUsers'
 import AdminDoctors from '../pages/admin/AdminDoctors'
 import StaffsLayout from '../layout/StaffsLayout'
 import DoctorLayout from '../layout/DoctorLayout'
+import ProtectedRoute from './ProtectedRoute'
+import AccessDenied from '../pages/AccessDenied'
 
 export default function AppRoutes() {
     return (
@@ -18,21 +20,34 @@ export default function AppRoutes() {
                 <Route path="/" element={<Login />} />
 
                 {/* admin paths */}
-                <Route path="/admin" element={<AdminLayout />}>
+                <Route path="/admin" element={
+                    <ProtectedRoute allowedRoles={["Admin"]}>
+                        <AdminLayout />
+                    </ProtectedRoute>
+                }>
                     <Route path="dashboard" element={<AdminDashboard />} />
                     <Route path="users" element={<AdminUsers />} />
                     <Route path="doctors" element={<AdminDoctors />} />
                 </Route>
 
                 {/* receiption */}
-                <Route path='/receiption' element={<StaffsLayout />}>
+                <Route path='/receiption' element={<ProtectedRoute allowedRoles={["Receptionist"]}>
+                    <StaffsLayout />
+                </ProtectedRoute>}>
                     <Route path="dashboard" element={<StaffsDashboard />} />
                 </Route>
 
                 {/* doctor */}
-                <Route path='/doctors' element={<DoctorLayout />}>
+                <Route path='/doctor' element={<ProtectedRoute allowedRoles={["Doctor"]}>
+                    <DoctorLayout />
+                </ProtectedRoute>}>
                     <Route path="dashboard" element={<DoctorsDashboard />} />
                 </Route>
+                {/* Unauthorized */}
+                <Route
+                    path="/unauthorized"
+                    element={<AccessDenied/>}
+                />
 
                 <Route path="*" element={<PageNotFound />} />
             </Routes>

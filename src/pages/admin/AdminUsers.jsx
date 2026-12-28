@@ -1,20 +1,22 @@
-import React, { useState } from 'react'
+import React, { use, useEffect, useState } from 'react'
 import Button from '../../components/common/Button'
 import { Plus, Edit, RotateCcw, Ban, Check, Copy } from 'lucide-react'
 import SearchBox from '../../components/common/Search'
 import TableLayout from '../../components/common/TableLayout'
 import ModalLayout from '../../components/common/ModalLayout'
 import Dropdown from '../../components/common/Dropdown'
+import api from '../../api/axiosInstance'
+import Pagination from '../../components/common/Pagination'
 
-const getInitials = (name) => {
+const getInitials = (name = '') => {
   return name
-    .trim()
-    .split(' ')
+    ?.trim()
+    .split(/\s+/)
     .filter(Boolean)
     .map(word => word[0])
     .slice(0, 2)
     .join('')
-    .toUpperCase()
+    .toUpperCase() || '?'
 }
 
 export default function AdminUsers() {
@@ -22,56 +24,63 @@ export default function AdminUsers() {
   const [password, setPassword] = useState('')
   const [isCopied, setIsCopied] = useState(false)
   const [role, setRole] = useState('')
+  const [users, setUsers] = useState([])
+  const [loading, setLoading] = useState(false)
+  const [error, setErrors] = useState(false)
+  const [search, setSearch] = useState("")
+  const [page, setPage] = useState(1)
+  const [totalCount, setTotalCount] = useState(0)
 
-  const users = [
-    {
-      id: 1,
-      user: 'Muhammed Riyan',
-      username: 'riyan.admin1',
-      role: 'admin',
-      status: 'active',
-      joinedOn: "23 Jan 2025",
-      lastSignIn: '23 Dec 2026, 08:12'
-    },
+  useEffect(() => {
+    const getAllUsers = async () => {
+      try {
+        setLoading(true)
+        setErrors(false)
 
-    {
-      id: 2,
-      user: 'Ridhan',
-      username: 'ridh.doc',
-      role: 'doctor',
-      status: 'inactive',
-      joinedOn: "23 Jan 2025",
-      lastSignIn: '23 Dec 2026, 08:12'
-    },
-    {
-      id: 2,
-      user: 'Ridhan',
-      username: 'ridh.doc',
-      role: 'receptionist',
-      status: 'inactive',
-      joinedOn: "23 Jan 2025",
-      lastSignIn: '23 Dec 2026, 08:12'
-    },
-  ]
+        const response = await api.get(
+          `/admin/users?page=${page}&pageSize=10`
+        )
+
+        setUsers(response.data.users)
+        setTotalCount(response.data.totalCount)
+
+      } catch (e) {
+        console.error(e)
+        setErrors(e.response?.data?.message || 'Failed to load users')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    getAllUsers()
+  }, [page])
+  
+  // search
+  const filteredUsers = users.filter((user) => {
+    const searchTerm = search.toLowerCase().trim()
+    return (
+      user.fullName?.toLowerCase().includes(searchTerm) || user.userName?.toLowerCase().includes(searchTerm)
+    )
+  })
 
   const columns = [
     {
-      key: 'user',
+      key: 'fullName',
       label: 'User',
       render: (row) => (
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-semibold">
-            {getInitials(row.user)}
+            {getInitials(row.fullName)}
           </div>
-          <span className="font-semibold text-gray-800">
-            {row.user}
-          </span>
 
+          <span className="font-semibold text-gray-800">
+            {row.fullName || 'Unknown User'}
+          </span>
         </div>
       )
     },
     {
-      key: 'username',
+      key: 'userName',
       label: 'Username'
     },
     {
@@ -86,40 +95,56 @@ export default function AdminUsers() {
         return (
           <span className={`px-3 py-1 rounded-full text-xs font-semibold uppercase ${roleStyles[row.role?.toLowerCase()] || 'bg-gray-100 text-gray-600'
             }`}>
-            {row.role}
+            {row.role ? row.role : "N/A"}
           </span>
         )
       }
     },
     {
-      key: 'status',
+      key: 'isActive',
       label: 'Status',
-      render: (row) => {
-        const statusStyles = {
-          active: 'bg-[#D1FAE5] text-[#047857]',
-          inactive: 'bg-[#FFE4E6] text-[#BE123C]'
-        }
-
-        return (
-          <span className={`inline-flex px-3 py-1.5 rounded-full text-xs font-semibold uppercase ${statusStyles[row.status?.toLowerCase()] || 'bg-gray-100 text-gray-500'
-            }`}>
-            {row.status}
-          </span>
-        )
-      }
-    },
-    {
-      key: 'joinedOn',
-      label: 'Joined On',
       render: (row) => (
-        <span className="text-gray-500">
-          {row.joinedOn}
+        <span className={`px-3 py-1.5 rounded-full text-xs font-semibold ${row.isActive
+          ? 'bg-green-100 text-green-700'
+          : 'bg-red-100 text-red-700'
+          }`}>
+          {row.isActive ? 'Active' : 'Inactive'}
         </span>
       )
     },
     {
-      key: 'lastSignIn',
-      label: 'Last sign-in'
+      key: 'createdAt',
+      label: 'Joined On',
+      render: (row) => (
+        <span className="text-gray-500">
+          {row.createdAt
+            ? new Date(row.createdAt).toLocaleDateString('en-GB', {
+              day: '2-digit',
+              month: '2-digit',
+              year: 'numeric',
+            })
+            : 'N/A'}
+        </span>
+      )
+    },
+    {
+      key: 'lastLoginAt',
+      label: 'Last Sign-in',
+      render: (row) => (
+        <span className="text-gray-500">
+          {row.lastLoginAt
+            ? new Date(row.lastLoginAt + 'Z').toLocaleString('en-GB', {
+              timeZone: 'Asia/Dubai',
+              day: '2-digit',
+              month: '2-digit',
+              year: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit',
+              hour12: true
+            })
+            : 'Never'}
+        </span>
+      )
     },
     {
       key: 'actions',
@@ -155,6 +180,7 @@ export default function AdminUsers() {
       console.error('Copy failed:', error)
     }
   }
+
   return (
     <>
       <h1 className="text-2xl font-semibold text-primary">
@@ -166,16 +192,24 @@ export default function AdminUsers() {
       </p>
 
       <div className="flex mt-6 items-center justify-between">
-        <SearchBox />
+        <SearchBox search={search} setSearch={setSearch} />
 
         <Button text="New User" icon={Plus} onClick={() => setIsopen(1)} />
       </div>
 
       <TableLayout
         columns={columns}
-        data={users}
+        data={filteredUsers}
+        loading={loading}
       />
-
+      <div className='flex items-center justify-center mt-15'>
+        <Pagination
+          page={page}
+          setPage={setPage}
+          hasNextPage={users.length === 10}
+          totalCount={totalCount}
+        />
+      </div>
       {
         isOpen && (
           <>
