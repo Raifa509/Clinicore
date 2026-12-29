@@ -1,16 +1,17 @@
 import { Bell } from 'lucide-react'
 import { useLocation } from 'react-router'
+import { useAuth } from '../../context/AuthContext'
 
 export default function StaffHeader() {
   const { pathname } = useLocation()
   const moduleName = pathname.split('/')[2]
-
+  const { user} = useAuth()
   function getModuleName() {
     if (moduleName !== "dashboard") {
       return `${moduleName} Module`
     }
     else {
-      return "Welcome back"
+      return "Welcome back !"
     }
   }
   return (
@@ -38,11 +39,11 @@ export default function StaffHeader() {
         {/* Profile */}
         <button className="flex items-center gap-2 rounded-xl px-3 py-2 ">
           <div className="h-10 w-10 bg-brand rounded-full border-2 border-primary text-white flex items-center justify-center text-lg font-semibold">
-            M
+            {user.firstName[0]}
           </div>
           <div className="text-left">
             <h2 className="text-sm font-semibold text-brand">
-              Mariyam
+             {user.firstName} {user.lastName}
             </h2>
             <p className="text-xs text-gray-400">
               Customer Executive

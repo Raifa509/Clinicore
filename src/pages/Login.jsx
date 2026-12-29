@@ -19,7 +19,6 @@ export default function Login() {
     setLoading(true)
     try {
       const user = await login(username, password)
-      console.log(user)
       const role = user?.role;
       if (role === "Admin") {
         navigate("/admin/dashboard")

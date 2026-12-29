@@ -1,12 +1,14 @@
 import { Bell, Settings } from 'lucide-react'
+import { useAuth } from '../../context/AuthContext'
 
 export default function DoctorHeader() {
+  const { user } = useAuth()
   return (
     <header className="flex items-center justify-between h-18 w-full bg-white px-4 border-b border-gray-100">
       {/* Page heading */}
       <div>
         <h1 className="text-xl font-semibold text-brand">
-         Welcome Back , Dr. Amina !
+          Welcome Back , Dr. {user.firstName} !
         </h1>
 
       </div>

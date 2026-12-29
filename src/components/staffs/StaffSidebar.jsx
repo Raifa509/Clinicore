@@ -1,9 +1,10 @@
 import { CalendarClock, CalendarDays, CalendarPlus2, ChartColumn, ClipboardList, CreditCard, Icon, LayoutDashboard, ListOrdered, LogOut, ScrollText, Settings, Stethoscope, Tags, UserPlus, Users } from 'lucide-react'
 import React from 'react'
 import { Link, NavLink } from 'react-router'
+import { useAuth } from '../../context/AuthContext'
 
 export default function StaffSidebar() {
-
+  const { logout } = useAuth()
   const menuItems = [
     {
       label: "Dashboard",
@@ -71,7 +72,7 @@ export default function StaffSidebar() {
         <Settings size={20} />
         Settings
       </button>
-      <button className='flex px-4 py-2.5 rounded-lg transition-colors items-center gap-2  text-white/70 hover:bg-white/10 hover:text-white cursor-pointer'>
+      <button onClick={logout} className='flex px-4 py-2.5 rounded-lg transition-colors items-center gap-2  text-white/70 hover:bg-white/10 hover:text-white cursor-pointer'>
         <LogOut size={20} />
         Sign Out
       </button>

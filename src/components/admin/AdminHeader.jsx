@@ -38,11 +38,11 @@ export default function AdminHeader() {
         {/* Profile */}
         <button className="flex items-center gap-2 rounded-xl px-3 py-2 ">
           <div className="h-10 w-10 bg-brand rounded-full border-2 border-primary text-white flex items-center justify-center text-lg font-semibold">
-            {user.fullName[0]}
+            {user.firstName[0]}
           </div>
           <div className="text-left">
             <h2 className="text-sm font-semibold text-brand">
-              {user?.fullName}
+              {user?.firstName} {user?.lastName}
             </h2>
             <p className="text-xs text-gray-400">
               Administrator

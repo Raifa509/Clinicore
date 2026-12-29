@@ -1,8 +1,9 @@
 import { CalendarClock, CalendarDays, CalendarPlus2, ChartColumn, ClipboardList, CreditCard, Icon, LayoutDashboard, ListOrdered, LogOut, ScrollText, Settings, Stethoscope, Tags, UserPlus, Users } from 'lucide-react'
 import { Link, NavLink } from 'react-router'
+import { useAuth } from '../../context/AuthContext'
 
 export default function DoctorSidebar() {
-
+  const { user,logout } = useAuth()
   const menuItems = [
     {
       label: "Dashboard",
@@ -42,7 +43,7 @@ export default function DoctorSidebar() {
             className="w-full h-full rounded-full object-cover"
           />
         </div>
-        <p className='text-[16px] font-semibold'>Dr. Amina Rahman</p>
+        <p className='text-[16px] font-semibold'>Dr. {user.firstName}</p>
         <p className='text-gray-200 text-[12px]'>Dermatologist</p>
       </div>
       <nav className="mt-12 flex-1">
@@ -62,8 +63,8 @@ export default function DoctorSidebar() {
 
       </nav>
 
-      <button className='flex px-4 py-2.5 rounded-lg transition-colors items-center gap-2  text-white/70 hover:bg-white/10 hover:text-white cursor-pointer'>
-        <LogOut size={20} />
+      <button onClick={logout} className='flex px-4 py-2.5 rounded-lg transition-colors items-center gap-2  text-white/70 hover:bg-white/10 hover:text-white cursor-pointer'>
+        <LogOut  size={20} />
         Sign Out
       </button>
 
