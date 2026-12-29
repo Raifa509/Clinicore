@@ -7,7 +7,7 @@ export default function AuthProvider({ children }) {
 
     const [user, setUser] = useState(null)
     const [loading, setLoading] = useState(true)
-    const navigate=useNavigate()
+    const navigate = useNavigate()
     // login
     const login = async (username, password) => {
         const response = await api.post("/auth", {
@@ -44,6 +44,22 @@ export default function AuthProvider({ children }) {
         loadUser()
     }, [])
 
+    // refresh user
+    const refreshUser = async () => {
+        try {
+            const response = await api.get("/auth/me");
+
+            const updatedUser = response.data.user;
+
+            setUser(updatedUser);
+
+            return updatedUser;
+
+        } catch (error) {
+            console.error("Failed to refresh user:", error);
+            throw error;
+        }
+    };
     // logout
     const logout = () => {
         sessionStorage.removeItem("token")
@@ -53,7 +69,7 @@ export default function AuthProvider({ children }) {
 
     return (
         <AuthContext.Provider value={{
-            user, loading, login, logout
+            user, loading, login, logout, refreshUser
         }}>
 
             {children}
@@ -61,6 +77,6 @@ export default function AuthProvider({ children }) {
     )
 }
 
-export function useAuth(){
+export function useAuth() {
     return useContext(AuthContext)
 }
