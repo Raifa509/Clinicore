@@ -1,17 +1,15 @@
-
 import React, { useEffect, useState } from 'react'
 import Button from '../../components/common/Button'
-import { Plus, Edit, Ban, Check, Copy, Trash, Users, UserRoundShield, UserPlus } from 'lucide-react'
-import SearchBox from '../../components/common/Search'
+import { Plus, Edit, Ban, Check, Copy, Trash, Users, UserRoundShield, UserPlus, Search, X, CircleCheck, CirclePause, Stethoscope, Briefcase } from 'lucide-react'
 import TableLayout from '../../components/common/TableLayout'
-import ModalLayout from '../../components/common/ModalLayout'
+import SidebarLayout from '../../components/common/SidebarLayout'
 import Dropdown from '../../components/common/Dropdown'
 import api from '../../api/axiosInstance'
 import Pagination from '../../components/common/Pagination'
 import { toast } from 'sonner'
 import ConfirmationModal from '../../components/common/ConfirmationModal'
 
-const PAGE_SIZE = 6
+const PAGE_SIZE = 5
 
 const getInitials = (name = '') => {
   return name
@@ -35,7 +33,7 @@ export default function AdminUsers() {
   const [totalCount, setTotalCount] = useState(0)
   const [debouncedSearch, setDebouncedSearch] = useState('')
 
-  // Modal state
+  // Drawer state
   const [isOpen, setIsOpen] = useState(false)
 
   // Form states
@@ -80,6 +78,57 @@ export default function AdminUsers() {
 
   }, [page, debouncedSearch, refresh])
 
+  // Fetch counts for the statistic cards (all users, ignores search)
+  const [counts, setCounts] = useState(null)
+
+  useEffect(() => {
+    let cancelled = false
+
+    const getCounts = async () => {
+      try {
+        const allUsers = []
+        let currentPage = 1
+        let total = 0
+
+        do {
+          const response = await api.get(`/admin/users?page=${currentPage}&pageSize=100&search=`)
+          if (cancelled || response.data.users.length === 0) break
+          allUsers.push(...response.data.users)
+          total = response.data.totalCount
+          currentPage += 1
+        } while (allUsers.length < total)
+
+        if (cancelled) return
+
+        const active = allUsers.filter(user => user.isActive).length
+
+        setCounts({
+          total: allUsers.length,
+          active,
+          inactive: allUsers.length - active,
+          staff: allUsers.filter(user => user.role?.toLowerCase() === 'receptionist').length,
+          doctors: allUsers.filter(user => user.role?.toLowerCase() === 'doctor').length
+        })
+      } catch (e) {
+        console.error(e)
+        if (!cancelled) setCounts(null)
+      }
+    }
+
+    getCounts()
+
+    return () => { cancelled = true }
+
+  }, [refresh])
+
+  const stats = [
+    { label: 'Total Users', value: counts?.total, icon: Users, color: 'bg-sky-100 text-sky-800' },
+    { label: 'Staff', value: counts?.staff, icon: Briefcase, color: 'bg-purple-100 text-purple-600' },
+    { label: 'Doctors', value: counts?.doctors, icon: Stethoscope, color: 'bg-amber-100 text-amber-600' },
+    { label: 'Active', value: counts?.active, icon: CircleCheck, color: 'bg-green-100 text-green-600' },
+    { label: 'Inactive', value: counts?.inactive, icon: CirclePause, color: 'bg-indigo-100 text-indigo-600' }
+  ]
+
   // Debounce search
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -119,14 +168,14 @@ export default function AdminUsers() {
     setIsCopied(false)
   }
 
-  // Open modal
-  const openModal = () => {
+  // Open drawer
+  const openDrawer = () => {
     resetForm()
     setIsOpen(true)
   }
 
-  // Close modal
-  const closeModal = () => {
+  // Close drawer
+  const closeDrawer = () => {
     setIsOpen(false)
     resetForm()
   }
@@ -341,7 +390,7 @@ export default function AdminUsers() {
 
     try {
       await promise
-      closeModal()
+      closeDrawer()
       setPage(1)
       setRefresh(prev => !prev)
       setDebouncedSearch(search.trim())
@@ -357,28 +406,63 @@ export default function AdminUsers() {
 
   return (
     <>
-      <h1 className="text-2xl flex items-center gap-1 font-semibold text-primary">
-        <UserRoundShield size={25} />Users
-      </h1>
+      <div className="flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <h1 className="text-2xl flex items-center gap-1 font-semibold text-primary">
+            <UserRoundShield size={25} />Users
+          </h1>
 
-      <p className="text-gray-500">
-        Create accounts, assign roles and control access
-      </p>
-
-      {/* Search and Create */}
-      <div className="flex mt-6 items-center justify-between gap-4">
-
-        <SearchBox
-          search={search}
-          setSearch={handleSearch}
-        />
+          <p className="text-gray-500">
+            Create accounts, assign roles and control access
+          </p>
+        </div>
 
         <Button
           text="New User"
           icon={UserPlus}
-          onClick={openModal}
+          onClick={openDrawer}
         />
+      </div>
 
+      {/* Statistic cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 xl:grid-cols-5 gap-4 mt-4">
+        {stats.map(({ label, value, icon: Icon, color }) => (
+          <div key={label} className="flex items-center gap-3 shadow-md rounded-xl p-4 transition-shadow duration-300 hover:shadow-lg">
+            <div className={`h-10 w-10 flex items-center justify-center rounded-full ${color}`}>
+              <Icon />
+            </div>
+            <div>
+              <p className="text-2xl font-bold">{value ?? '–'}</p>
+              <p className="text-sm text-gray-500">{label}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Search */}
+      <div className="flex items-center justify-end flex-wrap w-full bg-gray-100 rounded-xl px-4 py-1.5 mt-5 gap-3">
+      
+
+        <div className="relative w-full sm:w-100">
+          <Search size={15} className="absolute top-2.5 left-3 text-gray-400" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => handleSearch(e.target.value)}
+            placeholder="Search here"
+            className="w-full px-8 py-2 bg-white rounded-lg focus:border-primary focus:outline-none transition"
+          />
+          {search && (
+            <button
+              type="button"
+              aria-label="Clear search"
+              onClick={() => handleSearch('')}
+              className="absolute top-2.5 right-3 text-gray-400 cursor-pointer"
+            >
+              <X size={16} />
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Error */}
@@ -389,7 +473,7 @@ export default function AdminUsers() {
       )}
 
       {/* Users Table */}
-      <div className='mt-6'>
+      <div className='mt-4'>
         <TableLayout
           columns={columns}
           data={users}
@@ -411,15 +495,16 @@ export default function AdminUsers() {
 
 
       {isOpen && (
-        <ModalLayout
+        <SidebarLayout
           title="Create User"
-          onClose={closeModal}
+          isOpen={isOpen}
+          onClose={closeDrawer}
         >
 
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} className="flex flex-col">
 
             {/* Full Name */}
-            <div className="mb-5 flex gap-3">
+            <div className="mb-5 flex flex-col gap-5">
 
               <div>
                 <label className="font-medium">
@@ -452,9 +537,9 @@ export default function AdminUsers() {
             </div>
 
             {/* Username and Role */}
-            <div className="mb-5 flex gap-3">
+            <div className="mb-5 flex flex-col gap-5">
 
-              <div className="flex-1">
+              <div>
                 <label className="font-medium">
                   Username
                 </label>
@@ -469,7 +554,7 @@ export default function AdminUsers() {
                 />
               </div>
 
-              <div className="flex-1">
+              <div>
 
                 <Dropdown
                   label="Role"
@@ -525,11 +610,11 @@ export default function AdminUsers() {
             </div>
 
             {/* Buttons */}
-            <div className="flex items-center justify-end gap-4 mt-10">
+            <div className="flex items-center justify-end gap-3 mt-5 pt-4 border-t border-gray-100">
 
               <button
                 type="button"
-                onClick={closeModal}
+                onClick={closeDrawer}
                 className="border border-brand text-brand rounded-lg px-5 py-2 hover:bg-primary/10 transition-colors duration-200 cursor-pointer"
               >
                 Cancel
@@ -543,7 +628,7 @@ export default function AdminUsers() {
 
           </form>
 
-        </ModalLayout>
+        </SidebarLayout>
       )}
       <ConfirmationModal
         isOpen={confirmOpen}

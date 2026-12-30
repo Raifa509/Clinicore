@@ -31,20 +31,11 @@ export default function AdminSidebar() {
       href: "/admin/services",
       icon: ClipboardList
     },
-    {
-      label: "Schedules",
-      href: "/admin/schedules",
-      icon: CalendarClock
-    },
+   
     {
       label: "Patients",
       href: "/admin/patients",
       icon: FileUser
-    },
-    {
-      label: "Reports",
-      href: "/admin/reports",
-      icon: ChartColumn
     },
     {
       label: "Payments",

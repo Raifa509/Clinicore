@@ -9,7 +9,7 @@ export default function TableLayout({ columns, data = [], loading = false }) {
                         {columns.map((column) => (
                             <th
                                 key={column.key}
-                                className={`px-5 py-2.5 font-semibold text-primary whitespace-nowrap ${column.align || 'text-center'
+                                className={`px-8 py-2.5 font-semibold text-primary whitespace-nowrap ${column.align || 'text-center'
                                     }`}
                             >
                                 {column.label}
@@ -34,7 +34,7 @@ export default function TableLayout({ columns, data = [], loading = false }) {
                                 {columns.map((column) => (
                                     <td
                                         key={column.key}
-                                        className={`px-5 py-3 text-gray-600 whitespace-nowrap ${column.align || 'text-center'
+                                        className={`px-8 py-3 text-gray-600 whitespace-nowrap ${column.align || 'text-center'
                                             }`}
                                     >
                                         {column.render

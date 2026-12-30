@@ -1,6 +1,5 @@
 import { Ban, Check, CircleCheck, CirclePause, Edit, Plus, Search, Stethoscope, Trash, UserGroup, X } from 'lucide-react'
 import React, { useState } from 'react'
-import SearchBox from '../../components/common/Search'
 import Button from '../../components/common/Button'
 import TableLayout from '../../components/common/TableLayout'
 import SidebarLayout from '../../components/common/SidebarLayout'
@@ -8,6 +7,8 @@ import SidebarLayout from '../../components/common/SidebarLayout'
 export default function AdminSpecialities() {
     const [tab, setTab] = useState("All")
     const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+    const initialForm = { speciality: '', description: '', isActive: true }
+    const [form, setForm] = useState(initialForm)
     const tabCategory = ["All", "Active", "Inactive"]
     const specialityMock = [
         {
@@ -35,12 +36,25 @@ export default function AdminSpecialities() {
             isActive: true
         }
     ]
+    const closeSidebar = () => {
+        setForm(initialForm)
+        setIsSidebarOpen(false)
+    }
+
+    const handleChange = (e) => {
+        const { name, value } = e.target
+        setForm((prev) => ({ ...prev, [name]: value }))
+    }
+
+    const handleSubmit = (e) => {
+        e.preventDefault()
+        if (!form.speciality.trim()) return
+        console.log(form) // replace with your API call
+        closeSidebar()
+    }
     // column
     const columns = [
-        {
-            key: "",
-
-        },
+    
         {
             key: 'speciality',
             label: 'Speciality',
@@ -209,18 +223,80 @@ export default function AdminSpecialities() {
                 // loading={loading}
                 />
             </div>
-            {
-                isSidebarOpen && (
-                    <SidebarLayout
-                        title="Add Speciality"
-                        isOpen={isSidebarOpen}
-                        onClose={()=>setIsSidebarOpen(false)}
-                    >
+            {isSidebarOpen && (
+                <SidebarLayout
+                    title="Add Speciality"
+                    isOpen={isSidebarOpen}
+                    onClose={closeSidebar}
+                >
+                    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                        <div className="flex flex-col gap-1.5">
+                            <label htmlFor="speciality" className="text-sm font-semibold text-gray-700">
+                                Speciality Name <span className="text-red-500">*</span>
+                            </label>
+                            <input
+                                id="speciality"
+                                name="speciality"
+                                type="text"
+                                required
+                                value={form.speciality}
+                                onChange={handleChange}
+                                placeholder="e.g. Cardiology"
+                                className="w-full px-3 py-2 text-sm bg-white border border-gray-200 rounded-lg focus:border-primary focus:outline-none transition"
+                            />
+                        </div>
 
-                        <div>a</div>
-                    </SidebarLayout>
-                )
-            }
+                        <div className="flex flex-col gap-1.5">
+                            <label htmlFor="description" className="text-sm font-semibold text-gray-700">
+                                Description
+                            </label>
+                            <textarea
+                                id="description"
+                                name="description"
+                                rows={4}
+                                value={form.description}
+                                onChange={handleChange}
+                                placeholder="Short description of the speciality"
+                                className="w-full px-3 py-2 text-sm bg-white border border-gray-200 rounded-lg resize-none focus:border-primary focus:outline-none transition"
+                            />
+                        </div>
+
+                        <div className="flex items-center justify-between bg-gray-100 rounded-xl px-4 py-3">
+                            <span className="text-sm font-semibold text-gray-700">
+                                {form.isActive ? 'Active' : 'Inactive'}
+                            </span>
+                            <button
+                                type="button"
+                                role="switch"
+                                aria-checked={form.isActive}
+                                aria-label="Active status"
+                                onClick={() => setForm((prev) => ({ ...prev, isActive: !prev.isActive }))}
+                                className={`relative h-6 w-11 rounded-full cursor-pointer transition-colors ${form.isActive ? 'bg-primary' : 'bg-gray-300'}`}
+                            >
+                                <span
+                                    className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${form.isActive ? 'translate-x-5' : 'translate-x-0'}`}
+                                />
+                            </button>
+                        </div>
+
+                        <div className="flex justify-end gap-3 pt-4 border-t border-gray-100">
+                            <button
+                                type="button"
+                                onClick={closeSidebar}
+                                className="px-4 py-2 rounded-lg border border-gray-200 text-gray-600 cursor-pointer hover:bg-gray-100 transition"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                type="submit"
+                                className="px-4 py-2 rounded-lg bg-primary text-white font-semibold cursor-pointer hover:opacity-90 transition"
+                            >
+                                Create
+                            </button>
+                        </div>
+                    </form>
+                </SidebarLayout>
+            )}
         </>
     )
 }
