@@ -12,6 +12,8 @@ import StaffsLayout from '../layout/StaffsLayout'
 import DoctorLayout from '../layout/DoctorLayout'
 import ProtectedRoute from './ProtectedRoute'
 import AccessDenied from '../pages/AccessDenied'
+import AdminSpecialities from '../pages/admin/AdminSpecialities'
+import AdminServices from '../pages/admin/AdminServices'
 
 export default function AppRoutes() {
     return (
@@ -28,6 +30,8 @@ export default function AppRoutes() {
                     <Route path="dashboard" element={<AdminDashboard />} />
                     <Route path="users" element={<AdminUsers />} />
                     <Route path="doctors" element={<AdminDoctors />} />
+                    <Route path="specialities" element={<AdminSpecialities/>} />
+                    <Route path ="services" element={<AdminServices/>}/>
                 </Route>
 
                 {/* receiption */}

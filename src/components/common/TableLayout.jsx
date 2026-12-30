@@ -1,13 +1,17 @@
 import { LoaderCircle } from "lucide-react";
 
-export default function TableLayout({ columns, data=[],loading=false }) {
+export default function TableLayout({ columns, data = [], loading = false }) {
     return (
-        <div className="w-full overflow-x-auto bg-white rounded-xl border mt-6 border-gray-100">
+        <div className="w-full overflow-x-auto bg-white rounded-xl border border-gray-100">
             <table className="w-full text-sm text-center">
                 <thead className="bg-gray-50  text-gray-500">
                     <tr>
                         {columns.map((column) => (
-                            <th key={column.key} className="px-5 py-2.5 font-semibold text-primary whitespace-nowrap">
+                            <th
+                                key={column.key}
+                                className={`px-5 py-2.5 font-semibold text-primary whitespace-nowrap ${column.align || 'text-center'
+                                    }`}
+                            >
                                 {column.label}
                             </th>
                         ))}
@@ -20,7 +24,7 @@ export default function TableLayout({ columns, data=[],loading=false }) {
                             <td colSpan={columns.length} className="py-12">
                                 <div className="flex items-center justify-center gap-3">
                                     <LoaderCircle className="animate-spin text-primary" size={28} />
-                                   
+
                                 </div>
                             </td>
                         </tr>
@@ -28,7 +32,11 @@ export default function TableLayout({ columns, data=[],loading=false }) {
                         data.map((row, rowIndex) => (
                             <tr key={row.id ?? rowIndex} className="hover:bg-gray-50 transition">
                                 {columns.map((column) => (
-                                    <td key={column.key} className="px-5 py-4 text-gray-600 whitespace-nowrap">
+                                    <td
+                                        key={column.key}
+                                        className={`px-5 py-3 text-gray-600 whitespace-nowrap ${column.align || 'text-center'
+                                            }`}
+                                    >
                                         {column.render
                                             ? column.render(row)
                                             : row[column.key]}

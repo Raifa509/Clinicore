@@ -49,7 +49,7 @@ export default function AuthProvider({ children }) {
         try {
             const response = await api.get("/auth/me");
 
-            const updatedUser = response.data.user;
+            const updatedUser = response.data;
 
             setUser(updatedUser);
 

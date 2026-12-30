@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from 'react'
 import Button from '../../components/common/Button'
-import { Plus, Edit, Ban, Check, Copy, Trash } from 'lucide-react'
+import { Plus, Edit, Ban, Check, Copy, Trash, Users, UserRoundShield, UserPlus } from 'lucide-react'
 import SearchBox from '../../components/common/Search'
 import TableLayout from '../../components/common/TableLayout'
 import ModalLayout from '../../components/common/ModalLayout'
@@ -11,7 +11,7 @@ import Pagination from '../../components/common/Pagination'
 import { toast } from 'sonner'
 import ConfirmationModal from '../../components/common/ConfirmationModal'
 
-const PAGE_SIZE = 10
+const PAGE_SIZE = 6
 
 const getInitials = (name = '') => {
   return name
@@ -357,8 +357,8 @@ export default function AdminUsers() {
 
   return (
     <>
-      <h1 className="text-2xl font-semibold text-primary">
-        Users
+      <h1 className="text-2xl flex items-center gap-1 font-semibold text-primary">
+        <UserRoundShield size={25} />Users
       </h1>
 
       <p className="text-gray-500">
@@ -375,7 +375,7 @@ export default function AdminUsers() {
 
         <Button
           text="New User"
-          icon={Plus}
+          icon={UserPlus}
           onClick={openModal}
         />
 
@@ -389,14 +389,16 @@ export default function AdminUsers() {
       )}
 
       {/* Users Table */}
-      <TableLayout
-        columns={columns}
-        data={users}
-        loading={loading}
-      />
+      <div className='mt-6'>
+        <TableLayout
+          columns={columns}
+          data={users}
+          loading={loading}
+        />
+      </div>
 
       {/* Pagination */}
-      <div className="flex items-center justify-center mt-10">
+      <div className="flex items-center justify-center mt-3">
 
         <Pagination
           page={page}

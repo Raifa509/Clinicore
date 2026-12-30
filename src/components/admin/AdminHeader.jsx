@@ -1,5 +1,5 @@
 
-import { Bell } from 'lucide-react'
+import { Bell, ChevronDown } from 'lucide-react'
 import { useLocation } from 'react-router'
 import { useAuth } from '../../context/AuthContext'
 
@@ -14,31 +14,20 @@ export default function AdminHeader() {
 
   }
   return (
-    <header className="flex items-center justify-between h-18 w-full bg-white px-4 border-b border-gray-100">
-
-      {/* Page heading */}
-      <div>
-        <h1 className="text-xl font-semibold text-brand">
-          Admin Dashboard
-        </h1>
-        <p className="text-sm text-gray-400 capitalize">
-          {getModuleName()}
-        </p>
-      </div>
-
+    <header className="flex items-center justify-end h-12 w-full bg-white ">
       {/* Right section */}
       <div className="flex items-center gap-1">
 
         {/* Notification */}
-        <button className="relative p-2.5 rounded-full hover:bg-gray-100 transition">
+        {/* <button className="relative p-2.5 rounded-full hover:bg-gray-100 transition">
           <Bell size={21} className="text-gray-600" />
           <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-red-500 border-2 border-white">
           </span>
-        </button>
+        </button> */}
         {/* Profile */}
         <button className="flex items-center gap-2 rounded-xl px-3 py-2 ">
-          <div className="h-10 w-10 bg-brand rounded-full border-2 border-primary text-white flex items-center justify-center text-lg font-semibold">
-            {user.firstName[0]}
+          <div className="h-9 w-9 bg-brand rounded-full border-2 border-primary text-white flex items-center justify-center text-sm font-semibold">
+            {user.firstName[0]}{user.lastName[0]}
           </div>
           <div className="text-left">
             <h2 className="text-sm font-semibold text-brand">
@@ -48,6 +37,7 @@ export default function AdminHeader() {
               Administrator
             </p>
           </div>
+          <ChevronDown size={20} className='text-gray-500 cursor-pointer'/>
         </button>
       </div>
     </header>

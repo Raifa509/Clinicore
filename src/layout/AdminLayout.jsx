@@ -11,7 +11,7 @@ export default function AdminLayout() {
         <AdminSidebar />
         <div className='flex-1 '>
         <AdminHeader/>
-          <main className="p-4">
+          <main className="p-4 -mt-2">
              <Toaster position="bottom-right" richColors />
               <Outlet />
           </main>

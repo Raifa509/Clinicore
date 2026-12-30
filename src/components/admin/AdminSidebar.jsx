@@ -1,4 +1,4 @@
-import { CalendarClock, ChartColumn, ClipboardList, CreditCard, Icon, LayoutDashboard, LogOut, ScrollText, Stethoscope, Tags, Users } from 'lucide-react'
+import { CalendarClock, ChartColumn, ClipboardList, CreditCard, FileUser, Icon, LayoutDashboard, LogOut, ScrollText, Stethoscope, Tags, Users } from 'lucide-react'
 import React from 'react'
 import { Link, NavLink } from 'react-router'
 import { useAuth } from '../../context/AuthContext'
@@ -22,8 +22,8 @@ export default function AdminSidebar() {
       icon: Stethoscope
     },
     {
-      label: "Specialties",
-      href: "/admin/specialties",
+      label: "Specialities",
+      href: "/admin/specialities",
       icon: Tags
     },
     {
@@ -35,6 +35,11 @@ export default function AdminSidebar() {
       label: "Schedules",
       href: "/admin/schedules",
       icon: CalendarClock
+    },
+    {
+      label: "Patients",
+      href: "/admin/patients",
+      icon: FileUser
     },
     {
       label: "Reports",

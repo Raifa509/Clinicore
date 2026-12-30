@@ -4,6 +4,7 @@ import DoctorSidebar from '../components/doctors/DoctorSidebar'
 import { Outlet } from 'react-router'
 import ChangePasswordModal from '../components/common/ChangePasswordModal';
 import { useAuth } from '../context/AuthContext'
+import { Toaster } from 'sonner';
 
 export default function DoctorLayout() {
   const { user } = useAuth();
@@ -14,6 +15,7 @@ export default function DoctorLayout() {
         <div className='flex-1 '>
           <DoctorHeader />
           <main className="p-4">
+            <Toaster position="bottom-right" richColors />
             <Outlet />
           </main>
           {user?.mustChangePassword && (
